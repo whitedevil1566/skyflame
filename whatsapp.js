@@ -1,5 +1,5 @@
 /**
- * SKYFLAME — WhatsApp ordering helpers.
+ * SKYFLAME - WhatsApp ordering helpers.
  * Builds plain, readable messages and wa.me deep links from live settings.
  */
 (function () {
@@ -43,35 +43,65 @@
     return open(chatUrl(text));
   }
 
+  function formatDate(value) {
+    try {
+      var d = value ? new Date(value) : new Date();
+      if (isNaN(d.getTime())) d = new Date();
+      return d.toLocaleString('en-PK', { day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+    } catch (e) {
+      return '';
+    }
+  }
+
   function buildOrderMessage(order) {
     var settings = getSettings();
     var c = order.customer || {};
+    var items = Array.isArray(order.items) ? order.items : [];
     var lines = [];
-    lines.push('*SKYFLAME — NEW ORDER*');
-    lines.push('Order ref: ' + (order.id || '—'));
+
+    lines.push('Assalam-o-Alaikum *Skyflame Team*,');
+    lines.push('I would like to place an order. Please find my details below:');
     lines.push('');
-    lines.push('*Customer*');
-    lines.push('Name: ' + (c.name || '—'));
-    lines.push('WhatsApp: ' + (c.phone || '—'));
-    if (c.city) lines.push('City: ' + c.city);
-    if (c.address) lines.push('Address: ' + c.address);
+    lines.push('🧾 *ORDER REQUEST*');
+    lines.push('━━━━━━━━━━━━━━━━━━━━');
+    lines.push('*Order Ref:*  ' + (order.id || '-'));
+    var when = formatDate(order.createdAt);
+    if (when) lines.push('*Date:*  ' + when);
     lines.push('');
-    lines.push('*Items*');
-    (order.items || []).forEach(function (item) {
-      var label = item.name + (item.model ? ' (' + item.model + ')' : '');
-      lines.push('• ' + item.qty + ' × ' + label + ' — ' + formatPrice(item.price) + ' each = ' + formatPrice(item.price * item.qty));
+    lines.push('👤 *MY DETAILS*');
+    lines.push('• *Name:*  ' + (c.name || '-'));
+    lines.push('• *WhatsApp:*  ' + (c.phone || '-'));
+    if (c.city) lines.push('• *City:*  ' + c.city);
+    if (c.address) lines.push('• *Delivery Address:*  ' + c.address);
+    lines.push('');
+    lines.push('📦 *ORDER ITEMS*');
+    items.forEach(function (item, i) {
+      var label = (item.name || 'Item') + (item.model ? ' (' + item.model + ')' : '');
+      var qty = Number(item.qty) || 0;
+      var unit = Number(item.price) || 0;
+      lines.push('');
+      lines.push('*' + (i + 1) + '. ' + label + '*');
+      lines.push('   ▫ Qty: ' + qty);
+      lines.push('   ▫ Unit Price: ' + formatPrice(unit));
+      lines.push('   ▫ Amount: *' + formatPrice(unit * qty) + '*');
     });
     lines.push('');
-    lines.push('*Subtotal:* ' + formatPrice(order.subtotal));
-    lines.push('*Total:* ' + formatPrice(order.total));
-    lines.push('_Delivery charges to be confirmed on WhatsApp._');
+    lines.push('━━━━━━━━━━━━━━━━━━━━');
+    lines.push('💰 *ORDER SUMMARY*');
+    lines.push('*Subtotal:*  ' + formatPrice(order.subtotal));
+    lines.push('*Grand Total:*  *' + formatPrice(order.total) + '*');
+    lines.push('━━━━━━━━━━━━━━━━━━━━');
+    lines.push('');
+    lines.push('🚚 _Delivery charges and delivery time to be confirmed._');
     if (c.notes) {
       lines.push('');
-      lines.push('*Note:* ' + c.notes);
+      lines.push('📝 *Note:*');
+      lines.push(c.notes);
     }
     lines.push('');
-    lines.push('Please confirm availability, delivery charges and timing. Thank you!');
-    lines.push('— sent from ' + (location.hostname || 'the Skyflame website') + ' · ' + settings.phoneDisplay);
+    lines.push('Please confirm availability, total including delivery, and expected delivery time. JazakAllah.');
+    lines.push('');
+    lines.push('_Sent via ' + (location.hostname || 'Skyflame website') + '_');
     return lines.join('\n');
   }
 
@@ -87,18 +117,29 @@
 
   function buildQuoteMessage(data) {
     var lines = [];
-    lines.push('*SKYFLAME — CUSTOM ORDER ENQUIRY*');
+    lines.push('Assalam-o-Alaikum *Skyflame Team*,');
+    lines.push('I would like to inquire about a custom order. Please see my details below:');
     lines.push('');
-    lines.push('Name: ' + (data.name || '—'));
-    lines.push('WhatsApp: ' + (data.phone || '—'));
-    if (data.city) lines.push('City: ' + data.city);
-    lines.push('Requirement: ' + (data.requirement || '—'));
+    lines.push('📩 *CUSTOM ORDER ENQUIRY*');
+    lines.push('━━━━━━━━━━━━━━━━━━━━');
+    lines.push('');
+    lines.push('👤 *MY DETAILS*');
+    lines.push('• *Name:*  ' + (data.name || '-'));
+    lines.push('• *WhatsApp:*  ' + (data.phone || '-'));
+    if (data.city) lines.push('• *City:*  ' + data.city);
+    lines.push('');
+    lines.push('🛠️ *REQUIREMENT*');
+    lines.push(data.requirement || '-');
     if (data.details) {
       lines.push('');
-      lines.push('Details: ' + data.details);
+      lines.push('*Details:*');
+      lines.push(data.details);
     }
     lines.push('');
-    lines.push('Please share feasibility, pricing and lead time. Thank you!');
+    lines.push('━━━━━━━━━━━━━━━━━━━━');
+    lines.push('Please let me know feasibility, pricing, and lead time. JazakAllah.');
+    lines.push('');
+    lines.push('_Sent via ' + (location.hostname || 'Skyflame website') + '_');
     return lines.join('\n');
   }
 
