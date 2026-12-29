@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track your Skyflame order status using your order reference and WhatsApp number.">
+  <meta name="theme-color" content="#171833">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Track Your Order — Skyflame</title>
+  <link rel="icon" href="assets/skyflame-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="storefront" data-page="track">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-noise" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <p class="topbar__note"><span class="topbar__dot" aria-hidden="true"></span><span data-bind="announcement">Nationwide delivery across Pakistan · Order directly on WhatsApp</span></p>
+      <a class="topbar__link" href="#" data-wa-link="Assalam-o-Alaikum Skyflame! I'd like to ask about my order." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> <span data-bind="phoneDisplay">0327 8467464</span></a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Skyflame home">
+        <img class="brand__logo" src="assets/skyflame-logo.png" width="600" height="200" alt="Skyflame — Asiagas &amp; Electrical Appliances">
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="shop.html" data-nav="shop">Collection</a>
+        <a href="product.html?id=sf-900" data-nav="product" data-featured-link="nav">The SF-900</a>
+        <a href="index.html#story" data-nav="story">Our story</a>
+        <a href="track-order.html" data-nav="track" class="is-current" aria-current="page">Track order</a>
+        <a href="contact.html" data-nav="contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn header-search" id="search-open" type="button" aria-label="Search products" aria-haspopup="dialog" aria-controls="search-modal"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button class="bag-btn" id="bag-open" type="button" aria-label="Open your bag" aria-haspopup="dialog" aria-controls="cart-drawer">
+          <span class="bag-btn__label">Bag</span>
+          <span class="bag-btn__count" id="bag-count">0</span>
+        </button>
+        <button class="menu-btn" id="menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-menu__backdrop" data-close-menu></div>
+    <div class="mobile-menu__panel" role="dialog" aria-modal="true" aria-label="Site menu">
+      <div class="mobile-menu__head">
+        <span class="mobile-menu__brand">Skyflame</span>
+        <button class="icon-btn" id="menu-close" type="button" aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="shop.html" data-mobile-link><span class="mono">01</span> Collection <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="product.html?id=sf-900" data-mobile-link data-featured-link="mobile"><span class="mono">02</span> <span data-featured-link-label>The SF-900</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="index.html#story" data-mobile-link><span class="mono">03</span> Our story <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="contact.html" data-mobile-link><span class="mono">04</span> Contact <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="track-order.html" data-mobile-link><span class="mono">05</span> Track order <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+      <div class="mobile-menu__foot">
+        <p class="mono">Talk to a human</p>
+        <a class="mobile-menu__wa" href="#" data-wa-link="Assalam-o-Alaikum Skyflame! I'd like to ask about my order." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Order on WhatsApp</a>
+        <p class="mobile-menu__phone"><span data-bind="phoneDisplay">0327 8467464</span></p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <p class="eyebrow"><span class="eyebrow__no">Track</span> Order status</p>
+        <h1 class="display page-hero__title">Where's my order?</h1>
+        <p class="page-hero__lead">Enter your order reference and the WhatsApp number you used at checkout.</p>
+      </div>
+    </section>
+
+    <section class="contact-section section">
+      <div class="container contact-grid">
+        <div class="panel reveal" style="padding:28px;">
+          <p class="eyebrow"><span class="eyebrow__no">01</span> Track order</p>
+          <h2 class="section-title" style="margin-bottom:10px;">Check your order status</h2>
+          <p class="section-lead" style="margin-bottom:22px;">Use the order reference shown after checkout (example: <span class="mono">SF-261229-XXXX</span>).</p>
+
+          <form id="track-order-form" class="form" novalidate>
+            <div class="field">
+              <label for="track-ref">Order reference</label>
+              <input id="track-ref" name="ref" type="text" autocomplete="off" placeholder="SF-261229-XXXX" required>
+            </div>
+            <div class="field">
+              <label for="track-phone">WhatsApp / phone number</label>
+              <input id="track-phone" name="phone" type="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required>
+            </div>
+            <p class="field__hint">For privacy, status is shown only when the order reference and phone number match.</p>
+            <p class="form-error" id="track-error" role="alert" hidden></p>
+            <div class="form-actions">
+              <button class="btn btn--ink" type="submit" id="track-submit">Check status</button>
+            </div>
+          </form>
+
+          <div id="track-result" class="track-result" hidden style="margin-top:24px; padding-top:22px; border-top:1px solid var(--line);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+              <div>
+                <p class="mono" style="margin-bottom:6px;">Order</p>
+                <h3 id="track-result-ref" style="margin:0; font-size:1.4rem;"></h3>
+              </div>
+              <span class="pill" id="track-result-status"></span>
+            </div>
+            <div class="summary" style="margin:0;">
+              <div class="summary__row"><span>Placed</span><strong id="track-result-date"></strong></div>
+              <div class="summary__row"><span>Payment</span><strong id="track-result-payment"></strong></div>
+              <div class="summary__row"><span>Customer</span><strong id="track-result-customer"></strong></div>
+              <div class="summary__row"><span>Total</span><strong id="track-result-total"></strong></div>
+            </div>
+            <div style="margin-top:16px;">
+              <p class="mono" style="margin-bottom:8px;">Items</p>
+              <div id="track-result-items" class="cart-lines"></div>
+            </div>
+            <p class="field__hint" id="track-result-note" style="margin-top:16px;"></p>
+          </div>
+        </div>
+
+        <div class="contact-side reveal">
+          <div class="panel" style="padding:28px;">
+            <p class="eyebrow"><span class="eyebrow__no">02</span> Need help?</p>
+            <h2 class="section-title" style="margin-bottom:10px;">Talk to Skyflame</h2>
+            <p class="section-lead" style="margin-bottom:18px;">If you can't find your order, message us on WhatsApp with your order reference.</p>
+            <a class="btn btn--wa" href="#" data-wa-link="Assalam-o-Alaikum Skyflame! I need help with my order. My order reference is: " target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp support</a>
+            <div class="contact-details" style="margin-top:22px;">
+              <p><span class="mono">Phone</span><a href="#" data-phone-link data-bind="phoneDisplay">0327 8467464</a></p>
+              <p><span class="mono">Email</span><a href="#" data-email-link data-bind="email">info@skyflame.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <span class="footer__logo"><img src="assets/skyflame-logo.png" width="600" height="200" alt="Skyflame — Gas Appliances"></span>
+          <p>Gas appliances built for the daily rhythm of Pakistani kitchens.</p>
+          <p class="mono footer__tm">Regd. Trade Mark No. 61725</p>
+        </div>
+        <div class="footer__col">
+          <h3 class="mono">Shop</h3>
+          <a href="shop.html?category=cooking-range" data-filter-jump="cooking-range">Cooking ranges</a>
+          <a href="shop.html?category=water-heater" data-filter-jump="water-heater">Water heaters</a>
+          <a href="shop.html?category=built-in-oven" data-filter-jump="built-in-oven">Built-in ovens</a>
+          <a href="shop.html?category=gas-stove" data-filter-jump="gas-stove">Gas stoves</a>
+          <a href="shop.html?category=hob" data-filter-jump="hob">Hobs</a>
+          <a href="shop.html?category=custom" data-filter-jump="custom">Custom orders</a>
+        </div>
+        <div class="footer__col">
+          <h3 class="mono">Explore</h3>
+          <a href="index.html#story">Our story</a>
+          <a href="product.html?id=sf-900" data-featured-link="footer">The SF-900</a>
+          <a href="contact.html#ordering">How ordering works</a>
+          <a href="track-order.html">Track your order</a>
+          <a href="contact.html#faq">Help &amp; FAQ</a>
+          <button type="button" data-quote-open>Request a custom quote</button>
+        </div>
+        <div class="footer__col footer__col--contact">
+          <h3 class="mono">Get in touch</h3>
+          <a href="#" data-wa-link="Assalam-o-Alaikum Skyflame! I'd like to know more about your appliances." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-bind="phoneDisplay">0327 8467464</span></a>
+          <a href="mailto:info@skyflame.com" data-email-link><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-bind="email">info@skyflame.com</span></a>
+          <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-bind="location">Pakistan</span></p>
+          <p class="footer__reply" data-bind="replyNote">Message us on WhatsApp — we reply during business hours.</p>
+        </div>
+      </div>
+
+      <div class="footer__wordmark" aria-hidden="true">SKYFLAME<span>®</span></div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span data-year>2026</span> Skyflame · Asiagas &amp; Electrical Appliances. All rights reserved.</p>
+        <p>Prices in PKR · Made for Pakistani kitchens</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" href="#" data-wa-link="Assalam-o-Alaikum Skyflame! I'd like to ask about your appliances." target="_blank" rel="noopener" aria-label="Chat with Skyflame on WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+    <span>Chat with us</span>
+  </a>
+
+  <!-- Cart drawer -->
+  <div class="drawer" id="cart-drawer" hidden>
+    <div class="drawer__backdrop" data-close-cart></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+      <header class="drawer__head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__no">Skyflame</span> Your selection</p>
+          <h2 id="cart-title">Shopping bag <span class="mono" id="cart-title-count">(0)</span></h2>
+        </div>
+        <button class="icon-btn icon-btn--plain" type="button" data-close-cart aria-label="Close shopping bag">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <ol class="cart-steps" aria-label="Order progress">
+        <li class="cart-step is-active" data-step-dot="1"><i>1</i><span>Your bag</span></li>
+        <li class="cart-step" data-step-dot="2"><i>2</i><span>Your details</span></li>
+        <li class="cart-step" data-step-dot="3"><i>3</i><span>Send on WhatsApp</span></li>
+      </ol>
+
+      <div class="drawer__body" id="cart-body">
+        <!-- Step 1 -->
+        <div class="cart-view" id="cart-step-1">
+          <div class="cart-empty" id="cart-empty" hidden>
+            <span class="cart-empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
+            <h3>Your bag is feeling light.</h3>
+            <p>Add an appliance from the collection and it will wait for you here.</p>
+            <button class="btn btn--ink" type="button" data-close-cart>Browse the collection</button>
+            <a class="fine-link" href="track-order.html" style="margin-top:12px;display:inline-block;">Track an existing order</a>
+          </div>
+          <div class="cart-items" id="cart-items"></div>
+          <div class="cart-assurance">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Per-product warranty</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Nationwide delivery</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> No online payment</span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="cart-view" id="cart-step-2" hidden>
+          <div class="cart-mini" id="cart-mini"></div>
+          <form class="form" id="checkout-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="co-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="co-name" name="name" type="text" autocomplete="name" placeholder="e.g. Ayesha Khan" maxlength="80" aria-describedby="co-name-err" required>
+                <small class="field__error" id="co-name-err" data-error-for="name"></small>
+              </div>
+              <div class="field">
+                <label for="co-phone">WhatsApp number <span aria-hidden="true">*</span></label>
+                <input id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" maxlength="20" aria-describedby="co-phone-err" required>
+                <small class="field__error" id="co-phone-err" data-error-for="phone"></small>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="co-city">City <span aria-hidden="true">*</span></label>
+                <input id="co-city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Lahore" maxlength="60" aria-describedby="co-city-err" required>
+                <small class="field__error" id="co-city-err" data-error-for="city"></small>
+              </div>
+              <div class="field">
+                <label for="co-address">Delivery address <span aria-hidden="true">*</span></label>
+                <input id="co-address" name="address" type="text" autocomplete="street-address" placeholder="House, street, area" maxlength="260" aria-describedby="co-address-err" required>
+                <small class="field__error" id="co-address-err" data-error-for="address"></small>
+              </div>
+            </div>
+            <div class="field">
+              <label for="co-notes">Anything we should know? <span class="field__optional">Optional</span></label>
+              <textarea id="co-notes" name="notes" rows="3" placeholder="Installation question, preferred delivery time, floor number…" maxlength="500" aria-describedby="co-notes-err"></textarea>
+              <small class="field__error" id="co-notes-err" data-error-for="notes"></small>
+            </div>
+            <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> <span>On the next step, WhatsApp opens with your order ready to send. Nothing is paid on this website.</span></p>
+          </form>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="cart-view cart-success" id="cart-step-3" hidden>
+          <span class="cart-success__tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <p class="eyebrow"><span class="eyebrow__no">Order noted</span> One last tap</p>
+          <h3>Your order is ready to send.</h3>
+          <p class="cart-success__copy">We've saved your order as <strong id="success-order-id" class="mono">—</strong>. WhatsApp should have opened in a new tab — if it didn't, use the button below to send it to our team.</p>
+          <div class="cart-success__summary" id="success-summary"></div>
+          <div class="cart-success__actions">
+            <a class="btn btn--wa btn--full" id="success-wa-link" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Open WhatsApp with my order</a>
+            <button class="btn btn--outline btn--full" type="button" id="copy-order-btn">Copy order details instead</button>
+            <a class="btn btn--ghost btn--full" id="success-track-link" href="track-order.html">Track this order</a>
+          </div>
+          <p class="cart-success__fine">Your order is not confirmed until our team replies on WhatsApp. Delivery charges are confirmed there.</p>
+        </div>
+      </div>
+
+      <footer class="drawer__foot" id="cart-foot">
+        <div class="cart-summary" id="cart-summary">
+          <div><span>Subtotal</span><strong id="cart-subtotal">Rs. 0</strong></div>
+          <div><span>Delivery</span><em>Confirmed on WhatsApp</em></div>
+          <div class="cart-summary__total"><span>Total</span><strong id="cart-total">Rs. 0</strong></div>
+        </div>
+        <div class="drawer__actions" id="cart-foot-1">
+          <button class="btn btn--ink btn--full" type="button" id="to-details">Continue to details <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="drawer__actions drawer__actions--split" id="cart-foot-2" hidden>
+          <button class="btn btn--outline" type="button" id="back-to-bag">Back</button>
+          <button class="btn btn--wa" type="submit" form="checkout-form" id="place-order"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Place order on WhatsApp</button>
+        </div>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Search -->
+  <div class="modal" id="search-modal" hidden>
+    <div class="modal__backdrop" data-close-search></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title" tabindex="-1">
+      <h2 id="search-title" class="sr-only">Search products</h2>
+      <div class="search-panel__bar">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search-input" type="search" placeholder="Search ranges, ovens, water heaters…" autocomplete="off" spellcheck="false" aria-label="Search the catalogue">
+        <button class="icon-btn icon-btn--plain" type="button" data-close-search aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="search-panel__results" id="search-results"></div>
+      <div class="search-panel__foot"><span class="mono">Tip</span><span>Search by model, room or appliance type — e.g. “oven” or “SF-900”.</span></div>
+    </div>
+  </div>
+
+  <!-- Quick view -->
+  <div class="modal" id="quick-modal" hidden>
+    <div class="modal__backdrop" data-close-quick></div>
+    <div class="quick" role="dialog" aria-modal="true" aria-labelledby="quick-name" tabindex="-1">
+      <button class="icon-btn quick__close" type="button" data-close-quick aria-label="Close product details"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="quick__art" id="quick-art"></div>
+      <div class="quick__info" id="quick-info"></div>
+    </div>
+  </div>
+
+  <!-- Custom quote modal -->
+  <div class="modal" id="quote-modal" hidden>
+    <div class="modal__backdrop" data-close-quote></div>
+    <div class="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-title" tabindex="-1">
+      <button class="icon-btn quote-modal__close" type="button" data-close-quote aria-label="Close custom quote form"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="quote-modal__aside">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__no">Made to order</span> Your brief</p>
+        <h2 class="display display--light">Built around <em>your kitchen.</em></h2>
+        <div class="quote-modal__art" id="quote-art" aria-hidden="true"></div>
+        <ul class="quote-modal__points">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Custom sizes &amp; layouts</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Bulk &amp; project orders</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Direct factory support</li>
+        </ul>
+      </div>
+      <div class="quote-modal__main">
+        <div id="quote-form-wrap">
+          <h3 id="quote-title" class="quote-modal__title">Tell us what you need.</h3>
+          <p class="quote-modal__lead">Share a few details and we'll take it from there. We confirm feasibility, pricing and lead time on WhatsApp — no obligation.</p>
+          <p class="quote-modal__context" id="quote-context" hidden></p>
+          <form class="form" id="quote-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="q-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="q-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="80" aria-describedby="q-name-err" required>
+                <small class="field__error" id="q-name-err" data-error-for="name"></small>
+              </div>
+              <div class="field">
+                <label for="q-phone">WhatsApp number <span aria-hidden="true">*</span></label>
+                <input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" maxlength="20" aria-describedby="q-phone-err" required>
+                <small class="field__error" id="q-phone-err" data-error-for="phone"></small>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="q-city">City <span aria-hidden="true">*</span></label>
+                <input id="q-city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Karachi" maxlength="60" aria-describedby="q-city-err" required>
+                <small class="field__error" id="q-city-err" data-error-for="city"></small>
+              </div>
+              <div class="field">
+                <label for="q-requirement">What do you need? <span aria-hidden="true">*</span></label>
+                <input id="q-requirement" name="requirement" type="text" placeholder="e.g. Custom 900mm range, 5 units" maxlength="120" aria-describedby="q-requirement-err" required>
+                <small class="field__error" id="q-requirement-err" data-error-for="requirement"></small>
+              </div>
+            </div>
+            <div class="field">
+              <label for="q-details">More details <span class="field__optional">Optional</span></label>
+              <textarea id="q-details" name="details" rows="4" placeholder="Sizes, finish, quantity, timeline — anything that helps us quote accurately." maxlength="1000" aria-describedby="q-details-err"></textarea>
+              <small class="field__error" id="q-details-err" data-error-for="details"></small>
+            </div>
+            <button class="btn btn--wa btn--full" type="submit" id="quote-submit"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Send enquiry on WhatsApp</button>
+            <p class="form-note"><span>We only use these details to respond to your enquiry.</span></p>
+          </form>
+        </div>
+        <div class="quote-modal__success" id="quote-success" hidden>
+          <span class="cart-success__tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <p class="eyebrow"><span class="eyebrow__no">Noted</span> Enquiry ready</p>
+          <h3>Thanks — let's talk it through.</h3>
+          <p>We've saved your enquiry as <strong class="mono" id="quote-ref">—</strong>. WhatsApp should have opened in a new tab; if it didn't, use the button below.</p>
+          <a class="btn btn--wa btn--full" id="quote-wa-link" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Open WhatsApp with my enquiry</a>
+          <button class="btn btn--outline btn--full" type="button" data-close-quote>Back to the collection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">Skyflame needs JavaScript enabled to show the live catalogue and shopping bag. You can still reach us on WhatsApp at 0327 8467464.</div>
+  </noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="cloud.js" defer></script>
+  <script src="whatsapp.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="cart.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="app.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var y = document.getElementById('footer-year'); if (y) y.textContent = new Date().getFullYear();
+      var params = new URLSearchParams(location.search);
+      var pref = params.get('ref'); if (pref) { var r=document.getElementById('track-ref'); if (r) r.value = pref; }
+      var form = document.getElementById('track-order-form');
+      var err = document.getElementById('track-error');
+      var result = document.getElementById('track-result');
+      function showErr(msg) { err.textContent = msg; err.hidden = false; result.hidden = true; }
+      function clearErr() { err.textContent = ''; err.hidden = true; }
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault(); clearErr();
+        var ref = document.getElementById('track-ref').value.trim();
+        var phone = document.getElementById('track-phone').value.trim();
+        if (!ref) return showErr('Please enter your order reference.');
+        if (!phone) return showErr('Please enter the WhatsApp/phone number used on the order.');
+        var btn = document.getElementById('track-submit');
+        btn.disabled = true; btn.textContent = 'Checking...';
+        try {
+          await window.SF_CLOUD.whenReady();
+          var order = await window.SF_CLOUD.trackOrder(ref, phone);
+          if (!order) { showErr('No order found for that reference and phone number. Please check both and try again.'); return; }
+          result.hidden = false;
+          document.getElementById('track-result-ref').textContent = order.id || ref;
+          var status = String(order.status || 'pending');
+          var pill = document.getElementById('track-result-status');
+          pill.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+          pill.className = 'pill pill--' + status;
+          document.getElementById('track-result-date').textContent = order.created_at ? new Date(order.created_at).toLocaleString('en-PK') : '—';
+          document.getElementById('track-result-payment').textContent = String(order.payment_status || 'unpaid').replace(/^./, function(m){return m.toUpperCase();});
+          document.getElementById('track-result-customer').textContent = (order.customer_name || 'Customer') + (order.city ? ' · ' + order.city : '');
+          document.getElementById('track-result-total').textContent = window.SF_WA ? window.SF_WA.formatPrice(order.total) : ('Rs. ' + Number(order.total||0).toLocaleString('en-PK'));
+          var items = Array.isArray(order.items) ? order.items : [];
+          document.getElementById('track-result-items').innerHTML = items.map(function(it){
+            var qty = Number(it.qty)||1; var price = Number(it.price)||0;
+            return '<div class="cart-line"><div class="cart-line__copy"><strong>' + (it.name||'Item') + '</strong><span class="mono">' + (it.model||'') + (it.model?' · ':'') + qty + ' × ' + (window.SF_WA?window.SF_WA.formatPrice(price):price) + '</span></div><strong>' + (window.SF_WA?window.SF_WA.formatPrice(price*qty):(price*qty)) + '</strong></div>';
+          }).join('') || '<p class="field__hint">No item details available.</p>';
+          document.getElementById('track-result-note').textContent = status === 'completed' ? 'This order is marked as completed. If you need help, contact us on WhatsApp.' :
+            status === 'dispatched' ? 'Your order has been dispatched. If you need delivery details, contact us on WhatsApp.' :
+            status === 'confirmed' ? 'Your order has been confirmed. We will update you when it is dispatched.' :
+            status === 'cancelled' ? 'This order was cancelled. Please contact us on WhatsApp if you need help.' :
+            'Your order was received and is pending confirmation. We will contact you on WhatsApp.';
+        } catch (e2) {
+          showErr((e2 && e2.message) || 'Could not check order status right now. Please try again.');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Check status';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

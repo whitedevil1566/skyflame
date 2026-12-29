@@ -293,6 +293,15 @@
     return true;
   }
 
+  async function trackOrder(orderId, phone) {
+    var c = getClient();
+    if (!c) throw new Error('Cloud is not configured.');
+    var res = await c.rpc('track_order', { p_order_id: String(orderId || '').trim(), p_phone: String(phone || '').trim() });
+    if (res.error) throw new Error(errMsg(res.error, 'Could not check order status.'));
+    var row = Array.isArray(res.data) ? res.data[0] : res.data;
+    return row || null;
+  }
+
   function rowToInquiry(r) {
     if (!r) return null;
     return { id: r.id, createdAt: r.created_at, status: r.status || 'new', name: r.name || '', phone: r.phone || '', city: r.city || '', type: r.type || '', message: r.message || '', source: r.source || 'website' };
@@ -363,7 +372,7 @@
     uploadImage: uploadImage, listImages: listImages, deleteImage: deleteImage, imagePathFromUrl: imagePathFromUrl,
     fetchProducts: fetchProducts, upsertProduct: upsertProduct, deleteProduct: deleteProduct,
     fetchSettings: fetchSettings, saveSettings: saveSettings,
-    fetchOrders: fetchOrders, upsertOrder: upsertOrder, insertOrder: insertOrder, deleteOrder: deleteOrder,
+    fetchOrders: fetchOrders, upsertOrder: upsertOrder, insertOrder: insertOrder, deleteOrder: deleteOrder, trackOrder: trackOrder,
     fetchInquiries: fetchInquiries, upsertInquiry: upsertInquiry, insertInquiry: insertInquiry, deleteInquiry: deleteInquiry,
     signIn: signIn, updatePassword: updatePassword, signOut: signOut, getSession: getSession, onAuth: onAuth
   };
