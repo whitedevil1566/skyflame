@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Back office — Skyflame</title>
+  <meta name="theme-color" content="#141530">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+  <!-- Icons -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.298.347-.497.116-.199.058-.372-.03-.521-.087-.149-.664-1.6-.91-2.19-.24-.58-.484-.5-.664-.51l-.566-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.695.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-orders" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4ZM4 7l8 4 8-4M12 11v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M4 12h4M12 12h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4L12 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16M9.5 6c.8-.3 1.6-.5 2.5-.5 6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3.2 4M6 8.2A15.6 15.6 0 0 0 2.5 12S6 18.5 12 18.5c1.3 0 2.5-.3 3.6-.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a1.5 1.5 0 0 1-1.6 1.5C10.2 20 4 13.8 3.5 5.6A1.5 1.5 0 0 1 5 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m14 7 3 3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 5h2.2l2.2 10.2h10.4L20 8H6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c3.4 4.1 6 7 6 10.8A6 6 0 0 1 6 12.8c0-2.6 1.8-4.5 3.4-6.8.4 2.2 1.5 3.3 2.6 4 .9-2.5.7-4.8 0-8Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- ============================== LOGIN ============================== -->
+  <section class="login" id="login-screen">
+    <div class="login__brand">
+      <div class="login__brand-top">
+        <span class="login__logo"><img src="assets/skyflame-logo.png" width="600" height="200" alt="Skyflame — Gas Appliances"></span>
+        <span class="login__secure mono"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Private area</span>
+      </div>
+      <div class="login__pitch">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__no">Skyflame</span> Staff access only</p>
+        <h1>Back <em>office.</em></h1>
+        <p>Change prices, add appliances, follow up on orders and keep the storefront looking sharp — all from one quiet corner.</p>
+      </div>
+      <div class="login__stamp" aria-hidden="true">
+        <span class="mono">Est. Pakistan</span>
+        <span class="login__stamp-line"></span>
+        <span class="mono">Regd. Trade Mark No. 61725</span>
+      </div>
+    </div>
+
+    <div class="login__panel">
+      <form class="login__form" id="login-form" novalidate autocomplete="on" onsubmit="return false;">
+        <p class="login__kicker mono"><span></span> Admin sign in</p>
+        <h2>Welcome back.</h2>
+        <p class="login__lead">Sign in with your Supabase admin account to continue to the back office.</p>
+
+        <div class="field">
+          <label for="login-user">Email address</label>
+          <input id="login-user" name="username" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="login-pass">Password</label>
+          <div class="pw-wrap">
+            <input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="Your password" maxlength="128" required>
+            <button class="pw-toggle" id="pw-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+        </div>
+
+        <p class="login__error" id="login-error" role="alert" hidden></p>
+        <button class="btn btn--ink btn--lg btn--full" id="login-submit" type="submit">
+          <span id="login-submit-label">Sign in</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+
+        <div class="login__notes">
+          <p><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> <span>Sessions last 8 hours and lock after 25 minutes of inactivity.</span></p>
+          <p><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg> <span>Five wrong attempts pause sign-in for 5 minutes on this device.</span></p>
+        </div>
+      </form>
+      <p class="login__legal mono">Skyflame back office · Not linked from the storefront</p>
+    </div>
+  </section>
+
+  <!-- ============================== APP ============================== -->
+  <div class="app" id="admin-app" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Back office sections">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo"><img src="assets/skyflame-logo.png" width="600" height="200" alt="Skyflame"></span>
+        <button class="icon-btn sidebar__close" id="nav-close" type="button" aria-label="Close navigation"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <p class="sidebar__caption mono">Back office</p>
+
+      <nav class="sidenav" aria-label="Admin navigation">
+        <button class="sidenav__item is-active" type="button" data-view="overview">
+          <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Overview</span>
+        </button>
+        <button class="sidenav__item" type="button" data-view="orders">
+          <svg class="icon" aria-hidden="true"><use href="#i-orders"/></svg><span>Orders</span><em class="sidenav__badge" id="badge-orders" hidden>0</em>
+        </button>
+        <button class="sidenav__item" type="button" data-view="products">
+          <svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span>Products</span><em class="sidenav__count" id="count-products">0</em>
+        </button>
+        <button class="sidenav__item" type="button" data-view="enquiries">
+          <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Enquiries</span><em class="sidenav__badge" id="badge-enquiries" hidden>0</em>
+        </button>
+        <button class="sidenav__item" type="button" data-view="settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__card">
+        <p class="mono">Storefront</p>
+        <p>Changes you save here sync to Supabase and appear on the shop when online.</p>
+        <a class="sidebar__store" href="index.html" target="_blank" rel="noopener">Open storefront <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+
+      <div class="sidebar__foot">
+        <div class="sidebar__session">
+          <span class="sidebar__status" aria-hidden="true"></span>
+          <div><p class="mono">Session</p><p id="session-note">Signed in</p></div>
+        </div>
+        <button class="sidebar__signout" id="logout-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg> Sign out</button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="nav-scrim" hidden></div>
+
+    <div class="app__main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="icon-btn topbar__menu" id="nav-open" type="button" aria-label="Open navigation"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+          <div class="topbar__heading">
+            <p class="mono" id="topbar-kicker">Back office</p>
+            <h1 id="topbar-title">Overview</h1>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <span class="topbar__sync" id="topbar-sync" title="Changes sync to Supabase when online, with a local copy in this browser"><i aria-hidden="true"></i> Synced with cloud</span>
+          <span class="topbar__date mono" id="topbar-date">—</span>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+
+        <!-- ============ OVERVIEW ============ -->
+        <section class="view" id="view-overview" data-view="overview">
+          <div class="view__head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow__no">01</span> At a glance</p>
+              <h2 class="view__title" id="overview-greeting">Overview</h2>
+              <p class="view__sub">A quick read on orders, stock and the catalogue.</p>
+            </div>
+            <div class="view__actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-new-order><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> New order</button>
+              <button class="btn btn--ink btn--sm" type="button" data-new-product><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add product</button>
+            </div>
+          </div>
+
+          <div class="stats" id="overview-stats"></div>
+
+          <div class="overview-grid">
+            <section class="panel">
+              <header class="panel__head">
+                <div><h3>Latest orders</h3><p>Newest first — from the website and manual entries.</p></div>
+                <button class="link-btn" type="button" data-goto="orders">View all <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </header>
+              <div id="overview-orders"></div>
+            </section>
+            <div class="overview-side">
+              <section class="panel">
+                <header class="panel__head"><div><h3>Needs attention</h3><p>Stock running low and enquiries waiting.</p></div></header>
+                <div id="overview-attention"></div>
+              </section>
+              <section class="panel">
+                <header class="panel__head"><div><h3>Catalogue snapshot</h3></div><button class="link-btn" type="button" data-goto="products">Manage <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></header>
+                <div id="overview-catalogue"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ORDERS ============ -->
+        <section class="view" id="view-orders" data-view="orders" hidden>
+          <div class="view__head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow__no">02</span> Sales</p>
+              <h2 class="view__title">Orders</h2>
+              <p class="view__sub">Website orders are saved here when a customer taps “Place order on WhatsApp”. Log phone orders yourself with <strong>New order</strong>.</p>
+            </div>
+            <div class="view__actions">
+              <button class="btn btn--ghost btn--sm" type="button" id="orders-export"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Export CSV</button>
+              <button class="btn btn--ink btn--sm" type="button" data-new-order><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> New order</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="orders-search" type="search" placeholder="Search ref, customer, phone, city…" aria-label="Search orders" autocomplete="off">
+            </label>
+            <div class="toolbar__filters">
+              <label class="select-wrap"><span class="sr-only">Filter by status</span>
+                <select id="orders-status-filter">
+                  <option value="all">All statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="dispatched">Dispatched</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </label>
+              <label class="select-wrap"><span class="sr-only">Filter by payment</span>
+                <select id="orders-payment-filter">
+                  <option value="all">All payments</option>
+                  <option value="unpaid">Unpaid</option>
+                  <option value="paid">Paid</option>
+                </select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </label>
+            </div>
+            <p class="toolbar__count mono" id="orders-count">0 orders</p>
+          </div>
+
+          <div class="table-card">
+            <div class="table-wrap" id="orders-table-wrap">
+              <table class="table table--orders">
+                <thead>
+                  <tr>
+                    <th scope="col">Order</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Items</th>
+                    <th scope="col" class="ta-right">Total</th>
+                    <th scope="col">Payment</th>
+                    <th scope="col">Status</th>
+                    <th scope="col"><span class="sr-only">Open</span></th>
+                  </tr>
+                </thead>
+                <tbody id="orders-tbody"></tbody>
+              </table>
+            </div>
+            <div class="empty" id="orders-empty" hidden>
+              <span class="empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-orders"/></svg></span>
+              <h4 id="orders-empty-title">No orders yet</h4>
+              <p id="orders-empty-text">When a customer sends an order from the storefront, it will show up here.</p>
+              <button class="btn btn--ink btn--sm" type="button" data-new-order><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Record a phone order</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PRODUCTS ============ -->
+        <section class="view" id="view-products" data-view="products" hidden>
+          <div class="view__head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow__no">03</span> Catalogue</p>
+              <h2 class="view__title">Products</h2>
+              <p class="view__sub">Edit prices and stock right in the table, or open a product to change its story, artwork and visibility.</p>
+            </div>
+            <div class="view__actions">
+              <button class="btn btn--ink btn--sm" type="button" data-new-product><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add product</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="products-search" type="search" placeholder="Search products, models, taglines…" aria-label="Search products" autocomplete="off">
+            </label>
+            <div class="toolbar__filters">
+              <label class="select-wrap"><span class="sr-only">Filter by category</span>
+                <select id="products-category-filter"><option value="all">All categories</option></select>
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </label>
+              <label class="select-wrap"><span class="sr-only">Filter by visibility</span>
+                <select id="products-status-filter">
+                  <option value="all">All visibility</option>
+                  <option value="active">Live on storefront</option>
+                  <option value="hidden">Hidden</option>
+                  <option value="low">Low or out of stock</option>
+                </select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </label>
+            </div>
+            <p class="toolbar__count mono" id="products-count">0 products</p>
+          </div>
+
+          <div class="table-card">
+            <div class="table-wrap" id="products-table-wrap">
+              <table class="table table--products">
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Price (PKR)</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col" class="ta-center">Featured</th>
+                    <th scope="col" class="ta-center">Live</th>
+                    <th scope="col"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="products-tbody"></tbody>
+              </table>
+            </div>
+            <div class="empty" id="products-empty" hidden>
+              <span class="empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span>
+              <h4 id="products-empty-title">No products found</h4>
+              <p id="products-empty-text">Try a different search or filter, or add a new appliance to the catalogue.</p>
+              <button class="btn btn--ink btn--sm" type="button" data-new-product><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add product</button>
+            </div>
+          </div>
+          <p class="table-hint"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Price and stock edits save the moment you press Enter or leave the field. Clear stock to mark an item as available to order (untracked).</p>
+        </section>
+
+        <!-- ============ ENQUIRIES ============ -->
+        <section class="view" id="view-enquiries" data-view="enquiries" hidden>
+          <div class="view__head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow__no">04</span> Custom &amp; bulk</p>
+              <h2 class="view__title">Enquiries</h2>
+              <p class="view__sub">Quote requests sent through “Request a custom quote”. Reply on WhatsApp, then mark where each one stands.</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="enquiries-search" type="search" placeholder="Search name, city or requirement…" aria-label="Search enquiries" autocomplete="off">
+            </label>
+            <div class="toolbar__filters">
+              <label class="select-wrap"><span class="sr-only">Filter enquiries by status</span>
+                <select id="enquiries-status-filter">
+                  <option value="all">All statuses</option>
+                  <option value="new">New</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="closed">Closed</option>
+                </select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </label>
+            </div>
+            <p class="toolbar__count mono" id="enquiries-count">0 enquiries</p>
+          </div>
+
+          <div class="enq-list" id="enquiries-list"></div>
+          <div class="empty empty--card" id="enquiries-empty" hidden>
+            <span class="empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <h4 id="enquiries-empty-title">No enquiries yet</h4>
+            <p id="enquiries-empty-text">Custom quote requests from the storefront will land here so you can follow them up.</p>
+          </div>
+        </section>
+
+        <!-- ============ SETTINGS ============ -->
+        <section class="view" id="view-settings" data-view="settings" hidden>
+          <div class="view__head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow__no">05</span> Housekeeping</p>
+              <h2 class="view__title">Settings</h2>
+              <p class="view__sub">Storefront details, admin security and backups.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <section class="panel">
+              <header class="panel__head">
+                <div><h3>Storefront details</h3><p>Shown in the top bar, footer, home page hero and WhatsApp links across the site.</p></div>
+              </header>
+              <form class="form" id="settings-form" novalidate>
+                <div class="field">
+                  <label for="set-announcement">Announcement bar</label>
+                  <input id="set-announcement" name="announcement" type="text" maxlength="180" placeholder="Nationwide delivery across Pakistan · Order directly on WhatsApp">
+                  <small class="field__hint">Keep it short — around 60–70 characters reads best on phones.</small>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="set-whatsapp">WhatsApp number (international)</label>
+                    <input id="set-whatsapp" name="whatsapp" type="tel" inputmode="numeric" maxlength="16" placeholder="923278467464">
+                    <small class="field__hint">Digits only, with country code. Used for every wa.me link.</small>
+                  </div>
+                  <div class="field">
+                    <label for="set-phone">Phone number (display)</label>
+                    <input id="set-phone" name="phoneDisplay" type="text" maxlength="30" placeholder="0327 8467464">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="set-email">Email address</label>
+                    <input id="set-email" name="email" type="email" maxlength="100" placeholder="info@skyflame.com" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="set-location">Location</label>
+                    <input id="set-location" name="location" type="text" maxlength="80" placeholder="Pakistan">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="set-reply">Reply note</label>
+                  <input id="set-reply" name="replyNote" type="text" maxlength="180" placeholder="Message us on WhatsApp — we reply during business hours.">
+                </div>
+                <div class="field">
+                  <label for="set-hero-label">Home hero label</label>
+                  <input id="set-hero-label" name="heroLabel" type="text" maxlength="60" placeholder="The house special">
+                  <small class="field__hint">Small label shown above the featured product on the home page (e.g. “The house special”).</small>
+                </div>
+                <div class="field">
+                  <label for="set-hero-product">Home page hero product</label>
+                  <span class="select-wrap select-wrap--field"><select id="set-hero-product" name="heroProductId"></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+                  <small class="field__hint">The product shown in the large “The house special” panel on the home page. You can also press the star on any live product row. Hidden products are skipped automatically.</small>
+                </div>
+                <p class="form-error" id="settings-error" role="alert" hidden></p>
+                <div class="form-actions">
+                  <button class="btn btn--ink" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Save details</button>
+                  <span class="form-actions__note mono" id="settings-saved" hidden>Saved</span>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel">
+              <header class="panel__head">
+                <div><h3>Security</h3><p>Your admin account is managed by Supabase Auth.</p></div>
+              </header>
+              <div class="notice" id="cred-notice">
+                <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+                <div id="cred-notice-text">Checking account…</div>
+              </div>
+              <form class="form" id="password-form" novalidate autocomplete="off">
+                <div class="field">
+                  <label for="pw-current">Current password</label>
+                  <input id="pw-current" name="current" type="password" autocomplete="current-password" maxlength="128" required>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="pw-new">New password</label>
+                    <input id="pw-new" name="next" type="password" autocomplete="new-password" maxlength="128" required>
+                  </div>
+                  <div class="field">
+                    <label for="pw-confirm">Repeat new password</label>
+                    <input id="pw-confirm" name="confirm" type="password" autocomplete="new-password" maxlength="128" required>
+                  </div>
+                </div>
+                <p class="field__hint field__hint--block">At least 8 characters, including a letter and a number. The new password is saved to your Supabase account and applies to every device immediately.</p>
+                <p class="form-error" id="pw-error" role="alert" hidden></p>
+                <div class="form-actions">
+                  <button class="btn btn--ink" type="submit" id="pw-submit"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Update password</button>
+                </div>
+              </form>
+
+              <ul class="notes-list">
+                <li><strong>Supabase Auth only.</strong> The login form checks your email and password with Supabase. No admin password or credential hash is stored in this website.</li>
+                <li><strong>One password everywhere.</strong> Changing the password here updates your Supabase account for all devices; you can also manage it in the Supabase dashboard under Authentication → Users.</li>
+                <li><strong>Products, orders and enquiries sync to Supabase</strong> when you are online, so changes reach customers. Keep a backup from below before big edits.</li>
+              </ul>
+            </section>
+
+            <section class="panel panel--span" id="panel-hero-slides">
+              <header class="panel__head">
+                <div><h3>Home banner carousel</h3><p>Top-of-homepage auto-scrolling banner slides (images). Add a photo, title and optional link.</p></div>
+                <div class="panel__actions">
+                  <button class="btn btn--ghost btn--sm" type="button" id="hero-slide-add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add slide</button>
+                </div>
+              </header>
+              <div id="hero-slides-list" class="hero-slides-admin"></div>
+              <p class="form-error" id="hero-slides-error" role="alert" hidden></p>
+              <div class="form-actions">
+                <button class="btn btn--ink" type="button" id="hero-slides-save"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Save banner slides</button>
+                <span class="form-actions__note mono" id="hero-slides-saved" hidden>Saved</span>
+              </div>
+            </section>
+
+            <section class="panel panel--span" id="panel-data">
+              <header class="panel__head">
+                <div><h3>Backup &amp; data</h3><p>Products, orders, enquiries and settings sync to Supabase when you are online, with a local copy kept in this browser for speed. Keep a backup before large edits or resets.</p></div>
+              </header>
+              <div class="data-grid">
+                <div class="data-card">
+                  <span class="data-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+                  <h4>Full backup</h4>
+                  <p>Products, orders, enquiries and settings in one JSON file.</p>
+                  <button class="btn btn--ink btn--sm" type="button" id="export-json"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download backup</button>
+                </div>
+                <div class="data-card">
+                  <span class="data-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span>
+                  <h4>Restore a backup</h4>
+                  <p>Load a Skyflame backup file. This replaces the data shown in this browser; Supabase is not overwritten.</p>
+                  <input class="sr-only" type="file" id="import-file" accept=".json,application/json">
+                  <button class="btn btn--ghost btn--sm" type="button" id="import-btn"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> Choose backup file</button>
+                </div>
+                <div class="data-card">
+                  <span class="data-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-orders"/></svg></span>
+                  <h4>Orders sheet</h4>
+                  <p>Spreadsheet-friendly CSV of every order for your records.</p>
+                  <button class="btn btn--ghost btn--sm" type="button" id="export-csv"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Export orders CSV</button>
+                </div>
+              </div>
+              <div class="danger-zone">
+                <h4>Reset options</h4>
+                <div class="danger-zone__row">
+                  <div><strong>Restore the default catalogue</strong><p>Brings back the original eight products and prices. Orders, enquiries and settings stay.</p></div>
+                  <button class="btn btn--danger-ghost btn--sm" type="button" id="reset-products">Reset catalogue</button>
+                </div>
+                <div class="danger-zone__row">
+                  <div><strong>Erase local shop data</strong><p>Removes products, orders, enquiries and settings from this browser only. Cloud data in Supabase is kept and returns on the next sync.</p></div>
+                  <button class="btn btn--danger-ghost btn--sm" type="button" id="reset-all">Erase everything</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel panel--quiet panel--span">
+              <header class="panel__head"><div><h3>How this back office works</h3></div></header>
+              <div class="about-grid">
+                <div><span class="mono">01</span><h4>Supabase + local cache</h4><p>Products, orders, enquiries and settings sync to Supabase when you are online and are cached in this browser's <code>localStorage</code> for speed and offline fallback.</p></div>
+                <div><span class="mono">02</span><h4>Live for every visitor</h4><p>When the storefront loads it reads products, prices, photos and settings from Supabase, so changes made here reach customers on every device.</p></div>
+                <div><span class="mono">03</span><h4>Static by design</h4><p>Deploy the folder to any static host — there is no build step. Supabase handles the shared database, photo storage and admin login.</p></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="app__foot">
+        <p>Skyflame back office · <span class="mono">v3.0</span> · Cloud sync via Supabase — keep backups.</p>
+        <p>Asiagas &amp; Electrical Appliances · Regd. Trade Mark No. 61725</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================== ORDER DRAWER ============================== -->
+  <div class="adrawer" id="drawer-order" hidden>
+    <div class="adrawer__backdrop" data-close-drawer></div>
+    <aside class="adrawer__panel" role="dialog" aria-modal="true" aria-labelledby="order-drawer-title" tabindex="-1">
+      <header class="adrawer__head">
+        <div>
+          <p class="adrawer__kicker mono" id="order-drawer-kicker">Order</p>
+          <h2 id="order-drawer-title">Order details</h2>
+        </div>
+        <button class="icon-btn adrawer__close" type="button" data-close-drawer aria-label="Close order details"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="adrawer__body" id="order-drawer-body"></div>
+      <footer class="adrawer__foot" id="order-drawer-foot"></footer>
+    </aside>
+  </div>
+
+  <!-- ============================== PRODUCT DRAWER ============================== -->
+  <div class="adrawer" id="drawer-product" hidden>
+    <div class="adrawer__backdrop" data-close-drawer></div>
+    <aside class="adrawer__panel adrawer__panel--wide" role="dialog" aria-modal="true" aria-labelledby="product-drawer-title" tabindex="-1">
+      <header class="adrawer__head">
+        <div>
+          <p class="adrawer__kicker mono" id="product-drawer-kicker">Catalogue</p>
+          <h2 id="product-drawer-title">Add product</h2>
+        </div>
+        <button class="icon-btn adrawer__close" type="button" data-close-drawer aria-label="Close product editor"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="adrawer__body">
+        <form class="form" id="product-form" novalidate autocomplete="off">
+          <div class="prod-preview">
+            <div class="prod-preview__art" id="pf-preview-art" aria-hidden="true"></div>
+            <div class="prod-preview__meta">
+              <span class="mono" id="pf-preview-cat">Cooking Ranges</span>
+              <strong id="pf-preview-name">New appliance</strong>
+              <span class="prod-preview__price" id="pf-preview-price">Rs. 0</span>
+            </div>
+          </div>
+
+          <fieldset class="fset">
+            <legend>Basics</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="pf-name">Product name <span aria-hidden="true">*</span></label>
+                <input id="pf-name" name="name" type="text" maxlength="90" placeholder="e.g. SF-900 Cooking Range" required>
+              </div>
+              <div class="field">
+                <label for="pf-model">Model code</label>
+                <input id="pf-model" name="model" type="text" maxlength="24" placeholder="e.g. SF-900" autocapitalize="characters">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="pf-category">Category <span aria-hidden="true">*</span></label>
+                <div class="select-wrap select-wrap--field"><select id="pf-category" name="category"></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+              </div>
+              <div class="field">
+                <label for="pf-badge">Badge <span class="field__optional">Optional</span></label>
+                <input id="pf-badge" name="badge" type="text" maxlength="20" placeholder="Best seller, New…" list="badge-options">
+                <datalist id="badge-options"><option value="Best seller"></option><option value="New"></option><option value="Popular"></option><option value="Made to order"></option><option value="Limited stock"></option></datalist>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pf-tagline">Tagline</label>
+              <input id="pf-tagline" name="tagline" type="text" maxlength="160" placeholder="One line that sums up why it belongs in the kitchen.">
+              <small class="field__hint">Appears on the product card. Keep it under about 90 characters for a tidy fit.</small>
+            </div>
+            <div class="field">
+              <label for="pf-description">Description</label>
+              <textarea id="pf-description" name="description" rows="4" maxlength="1600" placeholder="A short, honest paragraph about what this appliance is and who it's for."></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="fset">
+            <legend>Price, stock &amp; visibility</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="pf-price">Price (PKR)</label>
+                <div class="input-prefix"><span class="mono">Rs.</span><input id="pf-price" name="price" type="number" min="0" step="100" inputmode="numeric" placeholder="65000"></div>
+              </div>
+              <div class="field">
+                <label for="pf-stock">Stock <span class="field__optional">Blank = untracked</span></label>
+                <input id="pf-stock" name="stock" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 5">
+                <small class="field__hint">0 shows “Sold out”; 1–5 shows “Only X left”.</small>
+              </div>
+            </div>
+            <label class="check"><input id="pf-quote" name="quoteOnly" type="checkbox"><span class="check__box" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><span class="check__text"><strong>Quote only</strong><small>Hide the price and show “Made to order” with a quote button.</small></span></label>
+            <div class="check-row">
+              <label class="check"><input id="pf-active" name="active" type="checkbox" checked><span class="check__box" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><span class="check__text"><strong>Live on storefront</strong><small>Visible to customers.</small></span></label>
+              <label class="check"><input id="pf-featured" name="featured" type="checkbox"><span class="check__box" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><span class="check__text"><strong>Featured</strong><small>Shown first in search.</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fset">
+            <legend>Photo &amp; artwork</legend>
+            <div class="photo-field">
+              <div class="photo-drop" id="pf-photo-drop">
+                <div class="photo-drop__preview" id="pf-photo-preview" hidden></div>
+                <div class="photo-drop__empty" id="pf-photo-empty">
+                  <span class="photo-drop__icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span>
+                  <div>
+                    <strong>Drop a product photo here</strong>
+                    <small>or <label class="photo-drop__browse" for="pf-photo-input">choose a file</label> — JPG, PNG or WebP, up to 10 MB. Resized automatically in your browser.</small>
+                  </div>
+                </div>
+                <input class="sr-only" id="pf-photo-input" type="file" accept="image/jpeg,image/png,image/webp">
+              </div>
+              <div class="photo-field__bar" id="pf-photo-bar" hidden>
+                <span class="mono" id="pf-photo-info">Photo ready</span>
+                <span class="photo-field__btns">
+                  <label class="btn btn--ghost btn--sm" for="pf-photo-input"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> Replace</label>
+                  <button class="btn btn--danger-ghost btn--sm" type="button" id="pf-photo-remove"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Remove</button>
+                </span>
+              </div>
+            </div>
+            <div class="photo-field__reuse">
+              <button class="btn btn--ghost btn--sm" type="button" id="pf-photo-library"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg> Choose from uploaded photos</button>
+              <span class="field__hint">Reuse a photo that is already uploaded — no new upload, no extra storage used.</span>
+            </div>
+            <p class="field__hint" id="pf-photo-note">Products with a photo show it on the storefront card, quick view, search and bag. Without a photo, the hand-drawn illustration below is used.</p>
+            <p class="form-error" id="pf-photo-error" role="alert" hidden></p>
+            <div class="field">
+              <label for="pf-art">Fallback illustration</label>
+              <div class="select-wrap select-wrap--field"><select id="pf-art" name="art"></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fset">
+            <legend>Details</legend>
+            <div class="field">
+              <label for="pf-warranty">Warranty <span class="field__optional">Optional — varies per product</span></label>
+              <input id="pf-warranty" name="warranty" type="text" maxlength="40" placeholder="e.g. 1 year, 2 years, 6 months">
+              <small class="field__hint">Shown on this product’s card, quick view and product page. Each product keeps its own warranty; the “Warranty” row in Specifications is updated to match automatically. Leave blank (and remove any Warranty spec row) for no warranty line.</small>
+            </div>
+            <div class="field">
+              <label for="pf-features">Key features <span class="field__optional">One per line</span></label>
+              <textarea id="pf-features" name="features" rows="4" placeholder="4 Burner Gas Stove&#10;Large Oven&#10;Auto Ignition&#10;2 Year Warranty"></textarea>
+              <small class="field__hint">Up to 10 short lines — shown as a checklist in the quick view.</small>
+            </div>
+            <div class="field">
+              <label for="pf-specs">Specifications <span class="field__optional">One per line — Label: Value</span></label>
+              <textarea id="pf-specs" name="specs" rows="4" placeholder="Burners: 4 gas burners&#10;Oven: Large capacity&#10;Ignition: Auto-ignition&#10;Warranty: 2 years"></textarea>
+              <small class="field__hint">Up to 12 rows, shown as a spec sheet in the quick view. Anything you enter in the Warranty field above is added here as a “Warranty: …” row.</small>
+            </div>
+          </fieldset>
+
+          <p class="form-error" id="pf-error" role="alert" hidden></p>
+        </form>
+      </div>
+      <footer class="adrawer__foot adrawer__foot--split">
+        <button class="btn btn--danger-ghost btn--sm" type="button" id="pf-delete" hidden><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Delete</button>
+        <span class="adrawer__spacer"></span>
+        <button class="btn btn--ghost" type="button" data-close-drawer>Cancel</button>
+        <button class="btn btn--ink" type="submit" form="product-form" id="pf-save"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Save product</button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- ============================== MANUAL ORDER DRAWER ============================== -->
+  <div class="adrawer" id="drawer-manual" hidden>
+    <div class="adrawer__backdrop" data-close-drawer></div>
+    <aside class="adrawer__panel" role="dialog" aria-modal="true" aria-labelledby="manual-drawer-title" tabindex="-1">
+      <header class="adrawer__head">
+        <div>
+          <p class="adrawer__kicker mono">Orders</p>
+          <h2 id="manual-drawer-title">Record a phone order</h2>
+        </div>
+        <button class="icon-btn adrawer__close" type="button" data-close-drawer aria-label="Close manual order form"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="adrawer__body">
+        <form class="form" id="manual-form" novalidate autocomplete="off">
+          <fieldset class="fset">
+            <legend>Customer</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="mo-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="mo-name" name="name" type="text" maxlength="80" placeholder="e.g. Ayesha Khan" required>
+              </div>
+              <div class="field">
+                <label for="mo-phone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
+                <input id="mo-phone" name="phone" type="tel" inputmode="tel" maxlength="30" placeholder="03xx xxxxxxx" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="mo-city">City</label>
+                <input id="mo-city" name="city" type="text" maxlength="60" placeholder="e.g. Lahore">
+              </div>
+              <div class="field">
+                <label for="mo-address">Delivery address</label>
+                <input id="mo-address" name="address" type="text" maxlength="260" placeholder="House, street, area">
+              </div>
+            </div>
+            <div class="field">
+              <label for="mo-notes">Customer note <span class="field__optional">Optional</span></label>
+              <textarea id="mo-notes" name="notes" rows="2" maxlength="500" placeholder="Anything the customer asked for — delivery timing, installation…"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="fset">
+            <legend>Items</legend>
+            <div class="manual-add">
+              <div class="field manual-add__product">
+                <label for="mo-product">Product</label>
+                <div class="select-wrap select-wrap--field"><select id="mo-product"></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+              </div>
+              <div class="field manual-add__qty">
+                <label for="mo-qty">Qty</label>
+                <input id="mo-qty" type="number" min="1" step="1" value="1" inputmode="numeric">
+              </div>
+              <button class="btn btn--ghost btn--sm manual-add__btn" type="button" id="mo-add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add</button>
+            </div>
+            <div class="mo-items" id="mo-items"></div>
+            <div class="mo-total" id="mo-total-row"><span>Order total</span><strong id="mo-total">Rs. 0</strong></div>
+          </fieldset>
+
+          <fieldset class="fset">
+            <legend>Status</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="mo-status">Order status</label>
+                <div class="select-wrap select-wrap--field"><select id="mo-status" name="status"><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="dispatched">Dispatched</option><option value="completed">Completed</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+              </div>
+              <div class="field">
+                <label for="mo-payment">Payment</label>
+                <div class="select-wrap select-wrap--field"><select id="mo-payment" name="paymentStatus"><option value="unpaid">Unpaid</option><option value="paid">Paid</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="form-error" id="mo-error" role="alert" hidden></p>
+        </form>
+      </div>
+      <footer class="adrawer__foot">
+        <button class="btn btn--ghost" type="button" data-close-drawer>Cancel</button>
+        <button class="btn btn--ink" type="submit" form="manual-form" id="mo-save"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Save order</button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- ============================== CONFIRM MODAL ============================== -->
+  <div class="confirm" id="confirm-modal" hidden>
+    <div class="confirm__backdrop" data-confirm-cancel></div>
+    <div class="confirm__card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text" tabindex="-1">
+      <span class="confirm__icon" id="confirm-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg></span>
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-text"></p>
+      <div class="confirm__actions">
+        <button class="btn btn--ghost" type="button" id="confirm-cancel" data-confirm-cancel>Cancel</button>
+        <button class="btn btn--danger" type="button" id="confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== PHOTO LIBRARY MODAL ============================== -->
+  <div class="photolib" id="photo-library-modal" hidden>
+    <div class="photolib__backdrop" data-photo-library-close></div>
+    <div class="photolib__panel" role="dialog" aria-modal="true" aria-labelledby="photo-library-title" tabindex="-1">
+      <header class="photolib__head">
+        <div>
+          <p class="adrawer__kicker mono">Photo library <span id="photo-library-count"></span></p>
+          <h2 id="photo-library-title">Choose an uploaded photo</h2>
+        </div>
+        <button class="icon-btn adrawer__close" type="button" data-photo-library-close aria-label="Close photo library"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <p class="photolib__note" id="photo-library-note">Pick a photo that is already uploaded. It gets linked to this product — nothing is uploaded or stored again.</p>
+      <div class="photolib__body" id="photo-library-body"></div>
+      <footer class="photolib__foot">
+        <button class="btn btn--ghost btn--sm" type="button" id="photo-library-refresh"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Refresh list</button>
+        <span class="adrawer__spacer"></span>
+        <button class="btn btn--ghost" type="button" data-photo-library-close>Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="atoasts" id="admin-toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript><div class="noscript">The Skyflame back office needs JavaScript enabled.</div></noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" async></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="cloud.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="auth-config.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="whatsapp.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>

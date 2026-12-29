@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skyflame — Industrial-Grade Gas Appliances for Pakistani Kitchens</title>
+  <meta name="description" content="Skyflame gas appliances built for real Pakistani kitchens — cooking ranges, water heaters, built-in ovens, hobs and gas stoves. Order directly on WhatsApp.">
+  <meta name="theme-color" content="#171833">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="canonical" href="index.html">
+  <meta property="og:title" content="Skyflame — Industrial-Grade Gas Appliances for Pakistani Kitchens">
+  <meta property="og:description" content="Skyflame gas appliances built for real Pakistani kitchens — cooking ranges, water heaters, built-in ovens, hobs and gas stoves. Order directly on WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="storefront" data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.298.347-.497.116-.199.058-.372-.03-.521-.087-.149-.664-1.6-.91-2.19-.24-.58-.484-.5-.664-.51l-.566-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.695.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a1.5 1.5 0 0 1-1.6 1.5C10.2 20 4 13.8 3.5 5.6A1.5 1.5 0 0 1 5 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c3.4 4.1 6 7 6 10.8A6 6 0 0 1 6 12.8c0-2.6 1.8-4.5 3.4-6.8.4 2.2 1.5 3.3 2.6 4 .9-2.5.7-4.8 0-8Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- Announcement bar -->
+  <div class="topbar" id="topbar">
+    <div class="container topbar__inner">
+      <p class="topbar__note"><span class="topbar__pulse" aria-hidden="true"></span><span data-bind="announcement">Nationwide delivery across Pakistan · Order directly on WhatsApp</span></p>
+      <a class="topbar__link" href="#" data-wa-link="Assalam-o-Alaikum Skyflame! I'd like to know more about your appliances." target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span>Order on WhatsApp</span>
+        <span class="topbar__phone" data-bind="phoneDisplay">0327 8467464</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Skyflame home">
+        <img src="assets/skyflame-logo.png" width="600" height="200" alt="Skyflame — Gas Appliances">
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="shop.html" data-nav="shop">Collection</a>
+        <a href="product.html?id=sf-900" data-nav="product" data-featured-link="nav">The SF-900</a>
+        <a href="index.html#story" data-nav="story">Our story</a>
+        <a href="contact.html" data-nav="contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn header-search" id="search-open" type="button" aria-label="Search products" aria-haspopup="dialog" aria-controls="search-modal">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        </button>
+        <button class="bag-btn" id="bag-open" type="button" aria-label="Open shopping bag" aria-haspopup="dialog" aria-controls="cart-drawer">
+          <svg class="icon bag-btn__icon" aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="bag-btn__label">Bag</span>
+          <span class="bag-btn__count" id="bag-count">0</span>
+        </button>
+        <button class="menu-btn" id="menu-open" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-menu__top container">
+      <a class="brand" href="index.html" aria-label="Skyflame home">
+        <img src="assets/skyflame-logo.png" width="600" height="200" alt="Skyflame — Gas Appliances">
+      </a>
+      <button class="icon-btn" id="menu-close" type="button" aria-label="Close menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="mobile-menu__body container">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="shop.html" data-mobile-link><span class="mono">01</span> Collection <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="product.html?id=sf-900" data-mobile-link data-featured-link="mobile"><span class="mono">02</span> <span data-featured-link-label>The SF-900</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="index.html#story" data-mobile-link><span class="mono">03</span> Our story <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="contact.html#ordering" data-mobile-link><span class="mono">04</span> How ordering works <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="contact.html#faq" data-mobile-link><span class="mono">05</span> Help &amp; FAQ <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+      <div class="mobile-menu__foot">
+        <p class="mono">Talk to a human</p>
+        <a class="mobile-menu__wa" href="#" data-wa-link="Assalam-o-Alaikum Skyflame! I'd like to know more about your appliances." target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span><strong data-bind="phoneDisplay">0327 8467464</strong><small>WhatsApp orders &amp; product advice</small></span>
+        </a>
+        <p class="mobile-menu__meta">Asiagas &amp; Electrical Appliances · Pakistan</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero banner carousel -->
+    <section class="hero-banner" id="hero-banner" aria-label="Promotions" hidden>
+      <div class="hero-banner__viewport" id="hero-banner-viewport">
+        <div class="hero-banner__track" id="hero-banner-track"></div>
+      </div>
+      <div class="hero-banner__overlay">
+        <div class="container hero-banner__overlay-inner">
+          <div class="hero-banner__copy">
+            <p class="eyebrow hero-banner__eyebrow"><span class="eyebrow__no">Skyflame</span> <span id="hero-banner-kicker">Featured</span></p>
+            <h2 class="hero-banner__title" id="hero-banner-title"></h2>
+            <p class="hero-banner__lead" id="hero-banner-lead"></p>
+            <a class="btn btn--paper hero-banner__cta" id="hero-banner-cta" href="shop.html">Explore</a>
+          </div>
+        </div>
+      </div>
+      <button class="icon-btn hero-banner__nav hero-banner__nav--prev" type="button" id="hero-banner-prev" aria-label="Previous slide">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+      <button class="icon-btn hero-banner__nav hero-banner__nav--next" type="button" id="hero-banner-next" aria-label="Next slide">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+      <div class="hero-banner__dots" id="hero-banner-dots" aria-label="Slide position"></div>
+      <div class="hero-banner__progress" aria-hidden="true"><span id="hero-banner-progress"></span></div>
+    </section>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow"><span class="eyebrow__no">Skyflame</span> Gas appliances · Pakistan</p>
+          <h1 class="hero__title">
+            <span class="hero__line">Fire,</span>
+            <span class="hero__line hero__line--serif">refined.</span>
+          </h1>
+          <p class="hero__lead">Cooking ranges, built-in ovens and water heaters made for the daily rhythm of a Pakistani kitchen — sturdy where it counts, considered in every detail.</p>
+          <div class="hero__actions">
+            <a class="btn btn--ink" href="shop.html">Explore the collection <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--text" href="#" data-wa-link="Assalam-o-Alaikum Skyflame! I'd like help choosing the right appliance for my kitchen." target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Order on WhatsApp
+            </a>
+          </div>
+          <dl class="hero__facts">
+            <div><dt>Warranty</dt><dd>Up to 3 years</dd></div>
+            <div><dt>Delivery</dt><dd>Nationwide</dd></div>
+            <div><dt>Trade mark</dt><dd>No. 61725</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__stage" aria-label="Featured product: SF-900 Cooking Range">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <div class="hero__stage-head">
+            <span class="mono" id="hero-label">The house special</span>
+            <span class="hero__tag" id="hero-tag">Best seller</span>
+          </div>
+          <div class="hero__art" id="hero-art" aria-hidden="true"></div>
+          <div class="hero__ghost" aria-hidden="true">900</div>
+          <div class="hero__stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="stamp-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+              <text><textPath href="#stamp-path" startOffset="0">WARRANTY PER MODEL · SKYFLAME · REGD. TRADE MARK 61725 · </textPath></text>
+            </svg>
+            <svg class="icon hero__stamp-flame" aria-hidden="true"><use href="#i-flame"/></svg>
+          </div>
+          <div class="hero__stage-foot">
+            <div class="hero__product">
+              <span class="mono">SF-900 / 4-burner</span>
+              <strong id="hero-name">SF-900 Cooking Range</strong>
+            </div>
+            <div class="hero__price">
+              <span class="mono">From</span>
+              <strong id="hero-price">Rs. 65,000</strong>
+            </div>
+            <a class="hero__view" href="product.html?id=sf-900" aria-label="View SF-900 Cooking Range details">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>Cooking ranges</span><svg class="icon"><use href="#i-flame"/></svg>
+          <span>Water heaters</span><svg class="icon"><use href="#i-flame"/></svg>
+          <span>Built-in ovens</span><svg class="icon"><use href="#i-flame"/></svg>
+          <span>Gas stoves</span><svg class="icon"><use href="#i-flame"/></svg>
+          <span>Hobs</span><svg class="icon"><use href="#i-flame"/></svg>
+          <span>Made for Pakistani kitchens</span><svg class="icon"><use href="#i-flame"/></svg>
+        </div>
+        <div class="ticker__group">
+          <span>Cooking ranges</span><svg class="icon"><use href="#i-flame"/></svg>
+          <span>Water heaters</span><svg class="icon"><use href="#i-flame"/></svg>
+          <span>Built-in ovens</span><svg class="icon"><use href="#i-flame"/></svg>
+          <span>Gas stoves</span><svg class="icon"><use href="#i-flame"/></svg>
+          <span>Hobs</span><svg class="icon"><use href="#i-flame"/></svg>
+          <span>Made for Pakistani kitchens</span><svg class="icon"><use href="#i-flame"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <section class="section categories" id="categories">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__no">01</span> Find your fit</p>
+            <h2 class="display">Pick your <em>heat.</em></h2>
+          </div>
+          <p class="section-head__side">Five ways to cook, bake and run hot water. Every Skyflame piece is built for daily use — and backed for a full year.</p>
+        </header>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+    </section>
+
+
+    <!-- Featured -->
+    <section class="section catalogue catalogue--home" id="featured" aria-labelledby="home-shop-title">
+      <div class="container">
+        <header class="section-head section-head--catalogue reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__no">02</span> Featured</p>
+            <h2 class="display" id="home-shop-title">The <em>lineup.</em></h2>
+          </div>
+          <div class="catalogue__note">
+            <span class="mono"><span id="home-catalogue-count">06</span> pieces</span>
+            <span class="catalogue__rule" aria-hidden="true"></span>
+            <p>A selection from the full Skyflame range — open the shop for every model, price and photo.</p>
+          </div>
+        </header>
+        <div class="home-carousel reveal" id="home-carousel">
+          <div class="home-carousel__head">
+            <p class="home-carousel__status mono" id="home-carousel-status"><span id="home-carousel-index">01</span> / <span id="home-carousel-total">06</span></p>
+            <div class="home-carousel__controls">
+              <button class="icon-btn home-carousel__btn" type="button" id="home-carousel-prev" aria-label="Previous products">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="icon-btn home-carousel__btn home-carousel__btn--next" type="button" id="home-carousel-next" aria-label="Next products">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="home-carousel__viewport" id="home-carousel-viewport" tabindex="0" aria-label="Featured products carousel">
+            <div class="product-grid product-grid--home home-carousel__track" id="home-product-grid" aria-live="polite"></div>
+          </div>
+          <div class="home-carousel__dots" id="home-carousel-dots" aria-label="Carousel position"></div>
+        </div>
+        <div class="home-shop__foot reveal">
+          <a class="btn btn--ink" href="shop.html">View the full collection <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p>Prices in PKR. Delivery charges and timing are confirmed on WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+    <!-- Featured product anatomy -->
+    <section class="anatomy" id="anatomy">
+      <div class="container anatomy__grid">
+        <div class="anatomy__visual reveal">
+          <span class="anatomy__ghost" id="anatomy-ghost" aria-hidden="true">900</span>
+          <div class="anatomy__art" id="anatomy-art" aria-hidden="true"></div>
+          <ul class="hotspots" id="anatomy-hotspots" aria-hidden="true">
+            <li class="hotspot hotspot--burners"><span class="hotspot__dot"></span><span class="hotspot__label"><b>01</b> Four burners</span></li>
+            <li class="hotspot hotspot--ignition"><span class="hotspot__dot"></span><span class="hotspot__label"><b>02</b> Auto-ignition</span></li>
+            <li class="hotspot hotspot--warranty"><span class="hotspot__dot"></span><span class="hotspot__label"><b>03</b> 2-year warranty</span></li>
+            <li class="hotspot hotspot--oven"><span class="hotspot__dot"></span><span class="hotspot__label"><b>04</b> Large oven</span></li>
+          </ul>
+          <p class="anatomy__caption mono" id="anatomy-caption">Fig. 01 — SF-900 Cooking Range</p>
+        </div>
+        <div class="anatomy__copy reveal">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__no">03</span> <span id="anatomy-label">The house special</span></p>
+          <h2 class="display display--light" id="anatomy-title">Built to take the heat. <em>Day after day.</em></h2>
+          <p class="lead lead--light" id="anatomy-lead">Some appliances are for show. The SF-900 is for the third pot of chai, the Eid biryani and the Tuesday daal — often all in the same evening. It is the range we'd put in our own mothers' kitchens.</p>
+          <ol class="feature-list" id="anatomy-features">
+            <li>
+              <span class="mono">01</span>
+              <div><h3>Four burners, no waiting</h3><p>A four-burner gas stovetop gives every dish its own flame, so the whole meal reaches the table hot.</p></div>
+            </li>
+            <li>
+              <span class="mono">02</span>
+              <div><h3>Auto-ignition</h3><p>Light up without hunting for a match — simple, quick and built into the range.</p></div>
+            </li>
+            <li>
+              <span class="mono">03</span>
+              <div><h3>A large oven for the big days</h3><p>Roasts, bakes, grills and reheats. When the whole family is coming over, the oven keeps up.</p></div>
+            </li>
+            <li>
+              <span class="mono">04</span>
+              <div><h3>Two-year warranty</h3><p>Backed for two full years, with our team a WhatsApp message away for support.</p></div>
+            </li>
+          </ol>
+          <div class="anatomy__cta">
+            <a class="btn btn--paper" id="anatomy-link" href="product.html?id=sf-900">Explore the SF-900 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="anatomy__price"><small class="mono">Price</small><strong id="anatomy-price">Rs. 65,000</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section story" id="story">
+      <div class="container story__grid">
+        <div class="story__quote reveal">
+          <p class="eyebrow"><span class="eyebrow__no">04</span> Who we are</p>
+          <blockquote>A Pakistani kitchen doesn't ask for much. It asks for <em>everything</em> — every single day.</blockquote>
+          <div class="story__sign">
+            <span class="story__logo"><img src="assets/skyflame-logo.png" width="600" height="200" alt="Skyflame logo"></span>
+            <p>Asiagas &amp; Electrical Appliances<br><span class="mono">Makers of Skyflame · Pakistan</span></p>
+          </div>
+        </div>
+        <div class="story__body reveal">
+          <p class="story__lead">Skyflame is the gas appliance range from Asiagas &amp; Electrical Appliances — a Pakistani name built around a simple idea: everyday appliances should feel solid, work hard and be easy to live with.</p>
+          <p>From compact cooking ranges and family-sized ovens to fast-heating water heaters, stoves and hobs, every piece in the line-up is chosen for the way we actually cook at home. No gimmicks, no jargon. Just practical appliances, clear prices and people you can reach when you need them.</p>
+          <div class="principles">
+            <div>
+              <span class="mono">01</span>
+              <h3>Warranty that fits the appliance</h3>
+              <p>Every product carries its own warranty — from 6 months up to 3 years — shown on its card and product page.</p>
+            </div>
+            <div>
+              <span class="mono">02</span>
+              <h3>Nationwide delivery</h3>
+              <p>We arrange delivery across Pakistan. Charges and timing are confirmed on WhatsApp before dispatch.</p>
+            </div>
+            <div>
+              <span class="mono">03</span>
+              <h3>People, not portals</h3>
+              <p>Your order is confirmed by a real person who can answer questions on sizing, delivery and support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing">
+      <div class="container closing__inner reveal">
+        <div class="closing__copy">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__no">Skyflame</span> Ready when you are</p>
+          <h2 class="display display--light">Let's get your kitchen <em>fired up.</em></h2>
+        </div>
+        <div class="closing__actions">
+          <a class="btn btn--orange btn--lg" href="#" data-wa-link="Assalam-o-Alaikum Skyflame! I'm ready to order. Could you help me?" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Chat on WhatsApp
+          </a>
+          <a class="closing__phone" href="tel:+923278467464" data-phone-link>
+            <span class="closing__phone-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <span><small class="mono">Or call us</small><strong data-bind="phoneDisplay">0327 8467464</strong></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <span class="footer__logo"><img src="assets/skyflame-logo.png" width="600" height="200" alt="Skyflame — Gas Appliances"></span>
+          <p>Gas appliances built for the daily rhythm of Pakistani kitchens.</p>
+          <p class="mono footer__tm">Regd. Trade Mark No. 61725</p>
+        </div>
+        <div class="footer__col">
+          <h3 class="mono">Shop</h3>
+          <a href="shop.html?category=cooking-range" data-filter-jump="cooking-range">Cooking ranges</a>
+          <a href="shop.html?category=water-heater" data-filter-jump="water-heater">Water heaters</a>
+          <a href="shop.html?category=built-in-oven" data-filter-jump="built-in-oven">Built-in ovens</a>
+          <a href="shop.html?category=gas-stove" data-filter-jump="gas-stove">Gas stoves</a>
+          <a href="shop.html?category=hob" data-filter-jump="hob">Hobs</a>
+          <a href="shop.html?category=custom" data-filter-jump="custom">Custom orders</a>
+        </div>
+        <div class="footer__col">
+          <h3 class="mono">Explore</h3>
+          <a href="index.html#story">Our story</a>
+          <a href="product.html?id=sf-900" data-featured-link="footer">The SF-900</a>
+          <a href="contact.html#ordering">How ordering works</a>
+          <a href="contact.html#faq">Help &amp; FAQ</a>
+          <button type="button" data-quote-open>Request a custom quote</button>
+        </div>
+        <div class="footer__col footer__col--contact">
+          <h3 class="mono">Get in touch</h3>
+          <a href="#" data-wa-link="Assalam-o-Alaikum Skyflame! I'd like to know more about your appliances." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span data-bind="phoneDisplay">0327 8467464</span></a>
+          <a href="mailto:info@skyflame.com" data-email-link><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-bind="email">info@skyflame.com</span></a>
+          <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-bind="location">Pakistan</span></p>
+          <p class="footer__reply" data-bind="replyNote">Message us on WhatsApp — we reply during business hours.</p>
+        </div>
+      </div>
+
+      <div class="footer__wordmark" aria-hidden="true">SKYFLAME<span>®</span></div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span data-year>2026</span> Skyflame · Asiagas &amp; Electrical Appliances. All rights reserved.</p>
+        <p>Prices in PKR · Made for Pakistani kitchens</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" href="#" data-wa-link="Assalam-o-Alaikum Skyflame! I'd like to ask about your appliances." target="_blank" rel="noopener" aria-label="Chat with Skyflame on WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+    <span>Chat with us</span>
+  </a>
+
+  <!-- Cart drawer -->
+  <div class="drawer" id="cart-drawer" hidden>
+    <div class="drawer__backdrop" data-close-cart></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+      <header class="drawer__head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__no">Skyflame</span> Your selection</p>
+          <h2 id="cart-title">Shopping bag <span class="mono" id="cart-title-count">(0)</span></h2>
+        </div>
+        <button class="icon-btn icon-btn--plain" type="button" data-close-cart aria-label="Close shopping bag">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <ol class="cart-steps" aria-label="Order progress">
+        <li class="cart-step is-active" data-step-dot="1"><i>1</i><span>Your bag</span></li>
+        <li class="cart-step" data-step-dot="2"><i>2</i><span>Your details</span></li>
+        <li class="cart-step" data-step-dot="3"><i>3</i><span>Send on WhatsApp</span></li>
+      </ol>
+
+      <div class="drawer__body" id="cart-body">
+        <!-- Step 1 -->
+        <div class="cart-view" id="cart-step-1">
+          <div class="cart-empty" id="cart-empty" hidden>
+            <span class="cart-empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
+            <h3>Your bag is feeling light.</h3>
+            <p>Add an appliance from the collection and it will wait for you here.</p>
+            <button class="btn btn--ink" type="button" data-close-cart>Browse the collection</button>
+          </div>
+          <div class="cart-items" id="cart-items"></div>
+          <div class="cart-assurance">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Per-product warranty</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Nationwide delivery</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> No online payment</span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="cart-view" id="cart-step-2" hidden>
+          <div class="cart-mini" id="cart-mini"></div>
+          <form class="form" id="checkout-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="co-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="co-name" name="name" type="text" autocomplete="name" placeholder="e.g. Ayesha Khan" maxlength="80" aria-describedby="co-name-err" required>
+                <small class="field__error" id="co-name-err" data-error-for="name"></small>
+              </div>
+              <div class="field">
+                <label for="co-phone">WhatsApp number <span aria-hidden="true">*</span></label>
+                <input id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" maxlength="20" aria-describedby="co-phone-err" required>
+                <small class="field__error" id="co-phone-err" data-error-for="phone"></small>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="co-city">City <span aria-hidden="true">*</span></label>
+                <input id="co-city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Lahore" maxlength="60" aria-describedby="co-city-err" required>
+                <small class="field__error" id="co-city-err" data-error-for="city"></small>
+              </div>
+              <div class="field">
+                <label for="co-address">Delivery address <span aria-hidden="true">*</span></label>
+                <input id="co-address" name="address" type="text" autocomplete="street-address" placeholder="House, street, area" maxlength="260" aria-describedby="co-address-err" required>
+                <small class="field__error" id="co-address-err" data-error-for="address"></small>
+              </div>
+            </div>
+            <div class="field">
+              <label for="co-notes">Anything we should know? <span class="field__optional">Optional</span></label>
+              <textarea id="co-notes" name="notes" rows="3" placeholder="Installation question, preferred delivery time, floor number…" maxlength="500" aria-describedby="co-notes-err"></textarea>
+              <small class="field__error" id="co-notes-err" data-error-for="notes"></small>
+            </div>
+            <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> <span>On the next step, WhatsApp opens with your order ready to send. Nothing is paid on this website.</span></p>
+          </form>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="cart-view cart-success" id="cart-step-3" hidden>
+          <span class="cart-success__tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <p class="eyebrow"><span class="eyebrow__no">Order noted</span> One last tap</p>
+          <h3>Your order is ready to send.</h3>
+          <p class="cart-success__copy">We've saved your order as <strong id="success-order-id" class="mono">—</strong>. WhatsApp should have opened in a new tab — if it didn't, use the button below to send it to our team.</p>
+          <div class="cart-success__summary" id="success-summary"></div>
+          <div class="cart-success__actions">
+            <a class="btn btn--wa btn--full" id="success-wa-link" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Open WhatsApp with my order</a>
+            <button class="btn btn--outline btn--full" type="button" id="copy-order-btn">Copy order details instead</button>
+          </div>
+          <p class="cart-success__fine">Your order is not confirmed until our team replies on WhatsApp. Delivery charges are confirmed there.</p>
+        </div>
+      </div>
+
+      <footer class="drawer__foot" id="cart-foot">
+        <div class="cart-summary" id="cart-summary">
+          <div><span>Subtotal</span><strong id="cart-subtotal">Rs. 0</strong></div>
+          <div><span>Delivery</span><em>Confirmed on WhatsApp</em></div>
+          <div class="cart-summary__total"><span>Total</span><strong id="cart-total">Rs. 0</strong></div>
+        </div>
+        <div class="drawer__actions" id="cart-foot-1">
+          <button class="btn btn--ink btn--full" type="button" id="to-details">Continue to details <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="drawer__actions drawer__actions--split" id="cart-foot-2" hidden>
+          <button class="btn btn--outline" type="button" id="back-to-bag">Back</button>
+          <button class="btn btn--wa" type="submit" form="checkout-form" id="place-order"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Place order on WhatsApp</button>
+        </div>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Search -->
+  <div class="modal" id="search-modal" hidden>
+    <div class="modal__backdrop" data-close-search></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title" tabindex="-1">
+      <h2 id="search-title" class="sr-only">Search products</h2>
+      <div class="search-panel__bar">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search-input" type="search" placeholder="Search ranges, ovens, water heaters…" autocomplete="off" spellcheck="false" aria-label="Search the catalogue">
+        <button class="icon-btn icon-btn--plain" type="button" data-close-search aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="search-panel__results" id="search-results"></div>
+      <div class="search-panel__foot"><span class="mono">Tip</span><span>Search by model, room or appliance type — e.g. “oven” or “SF-900”.</span></div>
+    </div>
+  </div>
+
+  <!-- Quick view -->
+  <div class="modal" id="quick-modal" hidden>
+    <div class="modal__backdrop" data-close-quick></div>
+    <div class="quick" role="dialog" aria-modal="true" aria-labelledby="quick-name" tabindex="-1">
+      <button class="icon-btn quick__close" type="button" data-close-quick aria-label="Close product details"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="quick__art" id="quick-art"></div>
+      <div class="quick__info" id="quick-info"></div>
+    </div>
+  </div>
+
+  <!-- Custom quote modal -->
+  <div class="modal" id="quote-modal" hidden>
+    <div class="modal__backdrop" data-close-quote></div>
+    <div class="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-title" tabindex="-1">
+      <button class="icon-btn quote-modal__close" type="button" data-close-quote aria-label="Close custom quote form"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="quote-modal__aside">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__no">Made to order</span> Your brief</p>
+        <h2 class="display display--light">Built around <em>your kitchen.</em></h2>
+        <div class="quote-modal__art" id="quote-art" aria-hidden="true"></div>
+        <ul class="quote-modal__points">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Custom sizes &amp; layouts</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Bulk &amp; project orders</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Direct factory support</li>
+        </ul>
+      </div>
+      <div class="quote-modal__main">
+        <div id="quote-form-wrap">
+          <h3 id="quote-title" class="quote-modal__title">Tell us what you need.</h3>
+          <p class="quote-modal__lead">Share a few details and we'll take it from there. We confirm feasibility, pricing and lead time on WhatsApp — no obligation.</p>
+          <p class="quote-modal__context" id="quote-context" hidden></p>
+          <form class="form" id="quote-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="q-name">Full name <span aria-hidden="true">*</span></label>
+                <input id="q-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="80" aria-describedby="q-name-err" required>
+                <small class="field__error" id="q-name-err" data-error-for="name"></small>
+              </div>
+              <div class="field">
+                <label for="q-phone">WhatsApp number <span aria-hidden="true">*</span></label>
+                <input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" maxlength="20" aria-describedby="q-phone-err" required>
+                <small class="field__error" id="q-phone-err" data-error-for="phone"></small>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="q-city">City <span aria-hidden="true">*</span></label>
+                <input id="q-city" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Karachi" maxlength="60" aria-describedby="q-city-err" required>
+                <small class="field__error" id="q-city-err" data-error-for="city"></small>
+              </div>
+              <div class="field">
+                <label for="q-requirement">What do you need? <span aria-hidden="true">*</span></label>
+                <input id="q-requirement" name="requirement" type="text" placeholder="e.g. Custom 900mm range, 5 units" maxlength="120" aria-describedby="q-requirement-err" required>
+                <small class="field__error" id="q-requirement-err" data-error-for="requirement"></small>
+              </div>
+            </div>
+            <div class="field">
+              <label for="q-details">More details <span class="field__optional">Optional</span></label>
+              <textarea id="q-details" name="details" rows="4" placeholder="Sizes, finish, quantity, timeline — anything that helps us quote accurately." maxlength="1000" aria-describedby="q-details-err"></textarea>
+              <small class="field__error" id="q-details-err" data-error-for="details"></small>
+            </div>
+            <button class="btn btn--wa btn--full" type="submit" id="quote-submit"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Send enquiry on WhatsApp</button>
+            <p class="form-note"><span>We only use these details to respond to your enquiry.</span></p>
+          </form>
+        </div>
+        <div class="quote-modal__success" id="quote-success" hidden>
+          <span class="cart-success__tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <p class="eyebrow"><span class="eyebrow__no">Noted</span> Enquiry ready</p>
+          <h3>Thanks — let's talk it through.</h3>
+          <p>We've saved your enquiry as <strong class="mono" id="quote-ref">—</strong>. WhatsApp should have opened in a new tab; if it didn't, use the button below.</p>
+          <a class="btn btn--wa btn--full" id="quote-wa-link" href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Open WhatsApp with my enquiry</a>
+          <button class="btn btn--outline btn--full" type="button" data-close-quote>Back to the collection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">Skyflame needs JavaScript enabled to show the live catalogue and shopping bag. You can still reach us on WhatsApp at 0327 8467464.</div>
+  </noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" async></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="cloud.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="cart.js" defer></script>
+  <script src="whatsapp.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

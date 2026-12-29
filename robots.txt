@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+# The admin panel is intentionally not linked from the storefront.
