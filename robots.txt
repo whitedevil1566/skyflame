@@ -4,4 +4,4 @@ Disallow: /admin.html
 
 # The admin panel is intentionally not linked from the storefront.
 
-Sitemap: https://whitedevil1566.github.io/sitemap.xml
+Sitemap: https://whitedevil1566.github.io/skyflame/sitemap.xml
